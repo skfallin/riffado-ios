@@ -31,6 +31,8 @@ enum APIError: Error, Equatable, LocalizedError {
 }
 
 extension Error {
+    var isUnauthorized: Bool { (self as? APIError) == .unauthorized }
+
     /// Short message for the UI.
     var userMessage: String {
         (self as? LocalizedError)?.errorDescription ?? localizedDescription

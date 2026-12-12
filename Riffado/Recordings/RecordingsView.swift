@@ -3,6 +3,7 @@ import SwiftUI
 struct RecordingsView: View {
     @Environment(RecordingsStore.self) private var store
     @Environment(SessionStore.self) private var session
+    @Environment(AudioPlayer.self) private var player
     @Binding var selectedID: Recording.ID?
     @State private var query = ""
 
@@ -22,6 +23,13 @@ struct RecordingsView: View {
         .task { await store.start() }
     }
 
+    private var updateKeyButton: some View {
+        Button("Update API key") {
+            player.stop()
+            session.signOut()
+        }
+    }
+
     private var filtered: [Recording] {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         return text.isEmpty ? store.items : store.items.filter { $0.title.localizedStandardContains(text) }
@@ -38,8 +46,12 @@ struct RecordingsView: View {
             } description: {
                 Text(message)
             } actions: {
-                Button("Try again") { Task { await store.retry() } }
-                    .buttonStyle(.glassProminent)
+                if store.isUnauthorized {
+                    updateKeyButton.buttonStyle(.glassProminent)
+                } else {
+                    Button("Try again") { Task { await store.retry() } }
+                        .buttonStyle(.glassProminent)
+                }
             }
         default:
             if store.items.isEmpty {
@@ -59,8 +71,12 @@ struct RecordingsView: View {
                     Label(message, systemImage: "exclamationmark.triangle")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    Button("Try again") { Task { await store.refresh() } }
-                        .font(.footnote)
+                    if store.isUnauthorized {
+                        updateKeyButton.font(.footnote)
+                    } else {
+                        Button("Try again") { Task { await store.refresh() } }
+                            .font(.footnote)
+                    }
                 }
             }
 

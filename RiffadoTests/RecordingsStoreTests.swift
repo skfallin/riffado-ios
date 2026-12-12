@@ -89,6 +89,15 @@ private func tempCache() -> ListCache {
         #expect(!store.items.contains { $0.id == "old" })
     }
 
+    @Test func refreshKeepsOlderLoadedPages() async {
+        let store = RecordingsStore(api: PagedAPI(pages: twoPages()), cache: tempCache())
+        await store.start()
+        await store.loadMore()
+        await store.refresh()
+        #expect(store.items.map(\.id) == ["a", "b", "c"])
+        #expect(!store.hasMore)
+    }
+
     @Test func failureWithoutContentShowsFailed() async {
         let api = PagedAPI(pages: [:], failure: .unauthorized)
         let store = RecordingsStore(api: api, cache: tempCache())
@@ -97,6 +106,7 @@ private func tempCache() -> ListCache {
             Issue.record("expected failed phase")
             return
         }
+        #expect(store.isUnauthorized)
     }
 
     @Test func failureKeepsCachedContent() async {

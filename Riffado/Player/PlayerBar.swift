@@ -7,9 +7,11 @@ struct PlayerBar: View {
 
     @Environment(AudioPlayer.self) private var player
     @State private var scrubValue: Double?
+    @ScaledMetric(relativeTo: .title2) private var playSize: CGFloat = 48
+    @ScaledMetric(relativeTo: .title3) private var skipSize: CGFloat = 36
 
     private var track: AudioPlayer.Track {
-        .init(id: recording.id, title: recording.title, subtitle: recording.device?.displayName, duration: recording.duration)
+        .init(id: recording.id, title: recording.displayTitle, subtitle: recording.device?.displayName, duration: recording.duration)
     }
 
     private var isCurrent: Bool { player.current?.id == recording.id }
@@ -17,6 +19,7 @@ struct PlayerBar: View {
     private var total: Double { max(isCurrent ? player.duration : recording.duration, 1) }
     private var isPlaying: Bool { isCurrent && player.isPlaying }
     private var isLoading: Bool { isCurrent && player.isLoading }
+    private var isBuffering: Bool { isCurrent && player.isBuffering }
 
     var body: some View {
         GlassEffectContainer(spacing: 14) {
@@ -35,12 +38,6 @@ struct PlayerBar: View {
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 8)
-        .background(alignment: .bottom) {
-            LinearGradient(colors: [.clear, Color(.systemBackground)], startPoint: .top, endPoint: .center)
-                .padding(.top, -24)
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-        }
     }
 
     private var scrubber: some View {
@@ -71,36 +68,37 @@ struct PlayerBar: View {
 
     private var controls: some View {
         HStack(spacing: 14) {
-            Button { player.skip(by: -15) } label: {
-                Image(systemName: "gobackward.15").font(.title3).frame(width: 36, height: 36)
+            Button { player.skip(track: track, api: api, by: -15) } label: {
+                Image(systemName: "gobackward.15").font(.title3).frame(width: skipSize, height: skipSize)
             }
             .buttonStyle(.glass)
             .buttonBorderShape(.circle)
-            .disabled(!isCurrent)
+            .disabled(isLoading)
             .accessibilityLabel("Back 15 seconds")
 
             Button { player.toggle(track: track, api: api) } label: {
                 ZStack {
-                    if isLoading {
+                    if isLoading || isBuffering {
                         ProgressView()
                     } else {
                         Image(systemName: isPlaying ? "pause.fill" : "play.fill").font(.title2)
                     }
                 }
-                .frame(width: 48, height: 48)
+                .frame(width: playSize, height: playSize)
             }
             .buttonStyle(.glassProminent)
             .buttonBorderShape(.circle)
             .disabled(isLoading)
-            .accessibilityLabel(isPlaying ? "Pause" : "Play")
+            .accessibilityLabel(isPlaying || isBuffering ? "Pause" : "Play")
+            .accessibilityValue(isBuffering ? "Buffering" : "")
             .sensoryFeedback(.selection, trigger: isPlaying)
 
-            Button { player.skip(by: 15) } label: {
-                Image(systemName: "goforward.15").font(.title3).frame(width: 36, height: 36)
+            Button { player.skip(track: track, api: api, by: 15) } label: {
+                Image(systemName: "goforward.15").font(.title3).frame(width: skipSize, height: skipSize)
             }
             .buttonStyle(.glass)
             .buttonBorderShape(.circle)
-            .disabled(!isCurrent)
+            .disabled(isLoading)
             .accessibilityLabel("Forward 15 seconds")
         }
         .frame(maxWidth: .infinity)
@@ -131,34 +129,59 @@ struct PlayerBar: View {
 /// Compact transport shown above the tab bar while something plays elsewhere.
 struct MiniPlayer: View {
     @Environment(AudioPlayer.self) private var player
+    let api: any RecordingsAPI
     let open: (String) -> Void
 
     var body: some View {
         if let track = player.current {
-            HStack(spacing: 12) {
+            HStack(spacing: 4) {
                 Button { open(track.id) } label: {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(track.title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                        Text(Formatters.clock(player.currentTime) + " / " + Formatters.clock(max(player.duration, track.duration)))
-                            .font(.caption)
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                        if player.errorMessage != nil {
+                            Label("Playback failed. Tap play to retry.", systemImage: "exclamationmark.triangle.fill")
+                                .font(.caption)
+                                .lineLimit(1)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text(Formatters.clock(player.currentTime) + " / " + Formatters.clock(max(player.duration, track.duration)))
+                                .font(.caption)
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Now playing: \(track.title)")
                 .accessibilityHint("Opens the recording")
 
-                Button { player.skip(by: -15) } label: { Image(systemName: "gobackward.15") }
-                    .accessibilityLabel("Back 15 seconds")
-                Button { player.isPlaying ? player.pause() : player.resume() } label: {
-                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
-                        .frame(width: 28)
+                Button { player.skip(track: track, api: api, by: -15) } label: {
+                    Image(systemName: "gobackward.15").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
                 }
-                .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
-                Button { player.skip(by: 15) } label: { Image(systemName: "goforward.15") }
-                    .accessibilityLabel("Forward 15 seconds")
+                .disabled(player.isLoading)
+                .accessibilityLabel("Back 15 seconds")
+
+                Button { player.toggle(track: track, api: api) } label: {
+                    Group {
+                        if player.isLoading || player.isBuffering {
+                            ProgressView()
+                        } else {
+                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                        }
+                    }
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
+                }
+                .disabled(player.isLoading)
+                .accessibilityLabel(player.isPlaying || player.isBuffering ? "Pause" : "Play")
+
+                Button { player.skip(track: track, api: api, by: 15) } label: {
+                    Image(systemName: "goforward.15").frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+                }
+                .disabled(player.isLoading)
+                .accessibilityLabel("Forward 15 seconds")
             }
             .padding(.horizontal, 16)
             .font(.title3)

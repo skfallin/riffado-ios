@@ -7,6 +7,8 @@ struct RecordingDetailView: View {
     let recording: Recording
     let api: any RecordingsAPI
 
+    @Environment(SessionStore.self) private var session
+    @Environment(AudioPlayer.self) private var player
     @State private var store: RecordingDetailStore
     @State private var tab: Tab?
     @State private var sourceIndex = 0
@@ -30,7 +32,8 @@ struct RecordingDetailView: View {
             .frame(maxWidth: 720, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .safeAreaInset(edge: .bottom) {
+        .scrollEdgeEffectStyle(.hard, for: .bottom)
+        .safeAreaBar(edge: .bottom) {
             PlayerBar(recording: recording, api: api)
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -41,7 +44,7 @@ struct RecordingDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(recording.title)
+            Text(recording.displayTitle)
                 .font(.title2.bold())
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -61,6 +64,13 @@ struct RecordingDetailView: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .labelStyle(.titleAndIcon)
+
+            if let other = player.current, other.id != recording.id {
+                Label("Now playing: \(other.title)", systemImage: "waveform")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
         }
     }
 
@@ -84,8 +94,16 @@ struct RecordingDetailView: View {
             } description: {
                 Text(message)
             } actions: {
-                Button("Try again") { Task { await store.load() } }
+                if store.isUnauthorized {
+                    Button("Update API key") {
+                        player.stop()
+                        session.signOut()
+                    }
                     .buttonStyle(.glassProminent)
+                } else {
+                    Button("Try again") { Task { await store.load() } }
+                        .buttonStyle(.glassProminent)
+                }
             }
         case .loaded(let detail):
             loaded(detail)
@@ -149,7 +167,7 @@ struct RecordingDetailView: View {
         let transcripts = detail.orderedTranscripts
         let selected = resolvedTab(hasSummary: detail.summary.map { !$0.isEmpty } ?? false)
         return ShareText.make(
-            title: recording.title,
+            title: recording.displayTitle,
             detail: detail,
             section: selected == .summary ? .summary : .transcript,
             transcript: transcripts.isEmpty ? nil : transcripts[min(sourceIndex, transcripts.count - 1)]
@@ -162,6 +180,7 @@ struct RecordingDetailView: View {
             Button {
                 UIPasteboard.general.string = shareText
                 copied = true
+                AccessibilityNotification.Announcement("Copied").post()
                 Task {
                     try? await Task.sleep(for: .seconds(1.5))
                     copied = false
@@ -186,5 +205,6 @@ struct RecordingDetailView: View {
         RecordingDetailView(recording: Fixtures.recordings[0], api: FixtureAPI())
     }
     .environment(AudioPlayer())
+    .environment(SessionStore.demo())
 }
 #endif

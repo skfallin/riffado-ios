@@ -4,6 +4,8 @@ struct MarkdownItem: Hashable, Sendable {
     let text: String
     /// nil for a plain bullet, otherwise the checkbox state.
     let checked: Bool?
+    /// Nesting depth from the leading whitespace, two spaces or one tab per level.
+    var indent = 0
 }
 
 enum MarkdownBlock: Hashable, Sendable {
@@ -34,6 +36,8 @@ enum MarkdownParser {
 
         for rawLine in source.replacingOccurrences(of: "\r\n", with: "\n").split(separator: "\n", omittingEmptySubsequences: false) {
             let line = rawLine.trimmingCharacters(in: .whitespaces)
+            let leading = rawLine.prefix { $0 == " " || $0 == "\t" }
+            let indent = min(leading.reduce(0) { $0 + ($1 == "\t" ? 2 : 1) } / 2, 3)
 
             if line.isEmpty { flush(); continue }
 
@@ -45,10 +49,10 @@ enum MarkdownParser {
                 blocks.append(.rule)
             } else if let match = line.wholeMatch(of: /[-*+]\s+\[([ xX])\]\s+(.*)/) {
                 if bullets.isEmpty { flush() }
-                bullets.append(MarkdownItem(text: String(match.2), checked: match.1 != " "))
+                bullets.append(MarkdownItem(text: String(match.2), checked: match.1 != " ", indent: indent))
             } else if let match = line.wholeMatch(of: /[-*+]\s+(.*)/) {
                 if bullets.isEmpty { flush() }
-                bullets.append(MarkdownItem(text: String(match.1), checked: nil))
+                bullets.append(MarkdownItem(text: String(match.1), checked: nil, indent: indent))
             } else if let match = line.wholeMatch(of: /\d+[.)]\s+(.*)/) {
                 if ordered.isEmpty { flush() }
                 ordered.append(String(match.1))
@@ -65,11 +69,31 @@ enum MarkdownParser {
     }
 }
 
+private final class BlocksBox {
+    let blocks: [MarkdownBlock]
+    init(_ blocks: [MarkdownBlock]) { self.blocks = blocks }
+}
+
+struct BulletMarker: View {
+    var body: some View {
+        Text("\u{2022}").fontWeight(.bold).foregroundStyle(.tint).accessibilityHidden(true)
+    }
+}
+
 struct MarkdownView: View {
+    nonisolated(unsafe) private static let cache = NSCache<NSString, BlocksBox>()
+
     let blocks: [MarkdownBlock]
 
+    /// Parsed once per source: the parent re-evaluates this initializer on every update.
     init(_ source: String) {
-        blocks = MarkdownParser.parse(source)
+        let key = source as NSString
+        if let hit = Self.cache.object(forKey: key) {
+            blocks = hit.blocks
+        } else {
+            blocks = MarkdownParser.parse(source)
+            Self.cache.setObject(BlocksBox(blocks), forKey: key)
+        }
     }
 
     var body: some View {
@@ -99,6 +123,7 @@ struct MarkdownView: View {
                         marker(for: item)
                         Text(inline(item.text))
                     }
+                    .padding(.leading, CGFloat(item.indent) * 20)
                 }
             }
         case .ordered(let items):
@@ -129,7 +154,7 @@ struct MarkdownView: View {
                 .foregroundStyle(checked ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                 .accessibilityLabel(checked ? "Done" : "Not done")
         } else {
-            Text("\u{2022}").foregroundStyle(.secondary).accessibilityHidden(true)
+            BulletMarker()
         }
     }
 

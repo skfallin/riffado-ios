@@ -10,6 +10,7 @@ final class RecordingDetailStore {
     }
 
     private(set) var phase: Phase = .loading
+    private(set) var isUnauthorized = false
 
     @ObservationIgnored private let api: any RecordingsAPI
     @ObservationIgnored private let id: String
@@ -25,10 +26,12 @@ final class RecordingDetailStore {
 
     func load() async {
         phase = .loading
+        isUnauthorized = false
         do {
             phase = .loaded(try await api.recording(id: id))
         } catch is CancellationError {
         } catch {
+            isUnauthorized = error.isUnauthorized
             phase = .failed(error.userMessage)
         }
     }

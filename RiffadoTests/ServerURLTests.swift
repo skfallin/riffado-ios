@@ -21,6 +21,20 @@ import Testing
         #expect(try ServerURL.normalize(input).absoluteString == expected)
     }
 
+    @Test(arguments: [
+        ("http://nas.local:3000", false),
+        ("http://192.168.1.20:3000", false),
+        ("http://100.101.102.103", false),
+        ("http://localhost:3000", false),
+        ("http://riffado.example.com", true),
+        ("http://8.8.8.8:3000", true),
+        ("http://172.32.0.1", true),
+        ("https://riffado.example.com", false),
+    ])
+    func flagsKeyInClear(input: String, expected: Bool) throws {
+        #expect(ServerURL.sendsKeyInClear(try ServerURL.normalize(input)) == expected)
+    }
+
     @Test(arguments: ["", "   ", "http://", "ftp://example.com", "not a url"])
     func rejects(input: String) {
         #expect(throws: ServerURL.Failure.self) { try ServerURL.normalize(input) }

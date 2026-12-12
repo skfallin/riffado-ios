@@ -5,7 +5,7 @@ struct RecordingRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(recording.title)
+            Text(recording.displayTitle)
                 .font(.headline)
                 .lineLimit(2)
 
@@ -39,7 +39,7 @@ struct RecordingRow: View {
 
     private var accessibilityLabel: String {
         var parts = [
-            recording.title,
+            recording.displayTitle,
             recording.recordedAt.formatted(date: .abbreviated, time: .shortened),
             Formatters.spokenDuration(recording.duration),
         ]
@@ -54,14 +54,20 @@ private struct Badge: View {
     let title: String
     let symbol: String
 
+    @ScaledMetric(relativeTo: .caption2) private var height: CGFloat = 22
+
     var body: some View {
-        Label(title, systemImage: symbol)
-            .font(.caption2.weight(.medium))
-            .labelStyle(.titleAndIcon)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .foregroundStyle(.tint)
-            .background(.tint.opacity(0.14), in: .capsule)
+        HStack(spacing: 4) {
+            Image(systemName: symbol)
+                .imageScale(.small)
+                .foregroundStyle(.tint)
+            Text(title)
+        }
+        .font(.caption2.weight(.semibold))
+        .foregroundStyle(.primary)
+        .padding(.horizontal, 8)
+        .frame(minHeight: height)
+        .background(.tint.opacity(0.14), in: .capsule)
     }
 }
 

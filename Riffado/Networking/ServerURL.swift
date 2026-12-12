@@ -45,6 +45,13 @@ enum ServerURL {
         return url
     }
 
+    /// True when the key would travel over plain http to a host outside the LAN, VPN or loopback.
+    /// shortcut: any IPv6 literal counts as local, tighten if public IPv6 hosts over http show up.
+    static func sendsKeyInClear(_ url: URL) -> Bool {
+        guard url.scheme == "http", let host = url.host?.lowercased() else { return false }
+        return !isLocalHost(host.contains(":") ? "[\(host)]" : host)
+    }
+
     /// Host without scheme-less path, credentials or port.
     private static func hostPart(of text: String) -> String {
         var host = text

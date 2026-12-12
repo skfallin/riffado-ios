@@ -23,6 +23,10 @@ struct Recording: Codable, Hashable, Identifiable, Sendable {
     let hasSummary: Bool
 
     var duration: TimeInterval { Double(durationMs) / 1000 }
+
+    var displayTitle: String {
+        title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Untitled recording" : title
+    }
 }
 
 struct RecordingsPage: Codable, Hashable, Sendable {

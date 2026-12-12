@@ -17,6 +17,8 @@ final class AudioPlayer {
     private(set) var current: Track?
     private(set) var isPlaying = false
     private(set) var isLoading = false
+    /// Playback is wanted but waiting on the network.
+    private(set) var isBuffering = false
     private(set) var currentTime: TimeInterval = 0
     private(set) var duration: TimeInterval = 0
     private(set) var errorMessage: String?
@@ -33,13 +35,23 @@ final class AudioPlayer {
     @ObservationIgnored private var lastRecovery = Date.distantPast
     @ObservationIgnored private var remoteCommandsConfigured = false
 
+    /// Playing, or about to once the buffer fills.
+    private var wantsPlayback: Bool { isPlaying || isBuffering }
+
     /// Starts the track, or toggles play and pause when it is already loaded.
     func toggle(track: Track, api: any RecordingsAPI) {
         if current?.id == track.id, player != nil {
-            isPlaying ? pause() : resume()
+            wantsPlayback ? pause() : resume()
             return
         }
         load(track: track, api: api, startAt: 0, autoplay: true)
+    }
+
+    /// Skips inside the loaded track, or starts the track at the skipped position when it is not loaded.
+    func skip(track: Track, api: any RecordingsAPI, by seconds: TimeInterval) {
+        if current?.id == track.id, player != nil { skip(by: seconds); return }
+        if current?.id == track.id, isLoading { return }
+        load(track: track, api: api, startAt: max(0, seconds), autoplay: true)
     }
 
     func resume() {
@@ -69,7 +81,7 @@ final class AudioPlayer {
     func setRate(_ newRate: Float) {
         rate = newRate
         player?.defaultRate = newRate
-        if isPlaying { player?.rate = newRate }
+        if wantsPlayback { player?.rate = newRate }
         updateNowPlaying()
     }
 
@@ -78,6 +90,7 @@ final class AudioPlayer {
         teardown()
         current = nil
         isPlaying = false
+        isBuffering = false
         isLoading = false
         currentTime = 0
         duration = 0
@@ -95,6 +108,7 @@ final class AudioPlayer {
         currentTime = startAt
         errorMessage = nil
         isPlaying = false
+        isBuffering = false
         isLoading = true
         if recovering { lastRecovery = .now }
 
@@ -169,7 +183,8 @@ final class AudioPlayer {
     }
 
     private func timeControlChanged(_ status: AVPlayer.TimeControlStatus) {
-        isPlaying = status != .paused
+        isPlaying = status == .playing
+        isBuffering = status == .waitingToPlayAtSpecifiedRate
         updateNowPlaying()
     }
 
@@ -184,13 +199,14 @@ final class AudioPlayer {
             fail("Playback failed. Check your connection and try again.")
             return
         }
-        load(track: track, api: api, startAt: currentTime, autoplay: isPlaying, recovering: true)
+        load(track: track, api: api, startAt: currentTime, autoplay: wantsPlayback, recovering: true)
     }
 
     private func didFinish() {
         player?.pause()
         seek(to: 0)
         isPlaying = false
+        isBuffering = false
         updateNowPlaying()
     }
 
@@ -198,6 +214,7 @@ final class AudioPlayer {
         teardown()
         isLoading = false
         isPlaying = false
+        isBuffering = false
         errorMessage = message
     }
 
@@ -250,7 +267,7 @@ final class AudioPlayer {
         center.togglePlayPauseCommand.addTarget { [weak self] _ in
             Task { @MainActor in
                 guard let self else { return }
-                self.isPlaying ? self.pause() : self.resume()
+                self.wantsPlayback ? self.pause() : self.resume()
             }
             return .success
         }

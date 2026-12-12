@@ -17,6 +17,8 @@ final class RecordingsStore {
     private(set) var hasMore = false
     private(set) var isLoadingMore = false
     private(set) var loadMoreError: String?
+    /// The server rejected the API key, so retrying cannot help.
+    private(set) var isUnauthorized = false
     /// Set when a refresh fails while older content is still on screen.
     private(set) var refreshError: String?
 
@@ -25,6 +27,7 @@ final class RecordingsStore {
     @ObservationIgnored private var nextCursor: String?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var started = false
+    @ObservationIgnored private var loadedBeyondFirstPage = false
 
     init(api: any RecordingsAPI, cache: ListCache = ListCache()) {
         self.api = api
@@ -52,17 +55,19 @@ final class RecordingsStore {
         let current = generation
         isLoadingMore = false
         refreshError = nil
+        isUnauthorized = false
 
         do {
             let page = try await api.listRecordings(limit: Self.pageSize, cursor: nil)
             guard current == generation else { return }
-            apply(page, replacing: true)
+            if loadedBeyondFirstPage { merge(firstPage: page) } else { apply(page, replacing: true) }
             cache.save(page)
             phase = .loaded
         } catch is CancellationError {
             started = false
         } catch {
             guard current == generation else { return }
+            isUnauthorized = error.isUnauthorized
             if items.isEmpty {
                 phase = .failed(error.userMessage)
             } else {
@@ -89,11 +94,28 @@ final class RecordingsStore {
             let page = try await api.listRecordings(limit: Self.pageSize, cursor: cursor)
             guard current == generation else { return }
             apply(page, replacing: false)
+            loadedBeyondFirstPage = true
         } catch is CancellationError {
         } catch {
-            if current == generation { loadMoreError = error.userMessage }
+            if current == generation {
+                loadMoreError = error.userMessage
+                isUnauthorized = error.isUnauthorized
+            }
         }
         if current == generation { isLoadingMore = false }
+    }
+
+    /// Keeps the older pages already loaded, so the selection and the playing item survive a refresh.
+    /// Items newer than the fetched page's oldest entry that are absent from it were deleted server-side.
+    private func merge(firstPage page: RecordingsPage) {
+        let key = { (r: Recording) in (r.recordedAt, r.id) }
+        let older = page.data.min { key($0) < key($1) }.map { tail in items.filter { key($0) < key(tail) } } ?? []
+        items = (page.data + older).sorted { key($0) > key($1) }
+        if older.isEmpty {
+            nextCursor = page.nextCursor
+            hasMore = page.hasMore && page.nextCursor != nil
+            loadedBeyondFirstPage = false
+        }
     }
 
     private func apply(_ page: RecordingsPage, replacing: Bool) {

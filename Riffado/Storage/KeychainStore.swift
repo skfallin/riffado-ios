@@ -7,6 +7,8 @@ struct KeychainStore: Sendable {
         var errorDescription: String? { "Could not save the API key securely (code \(status))." }
     }
 
+    private static var accessible: CFString { kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly }
+
     let service: String
 
     func read(account: String) -> String? {
@@ -25,14 +27,14 @@ struct KeychainStore: Sendable {
         let data = Data(value.utf8)
         let update = SecItemUpdate(
             baseQuery(account) as CFDictionary,
-            [kSecValueData as String: data] as CFDictionary
+            [kSecValueData as String: data, kSecAttrAccessible as String: Self.accessible] as CFDictionary
         )
         if update == errSecSuccess { return }
         guard update == errSecItemNotFound else { throw Failure(status: update) }
 
         var item = baseQuery(account)
         item[kSecValueData as String] = data
-        item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        item[kSecAttrAccessible as String] = Self.accessible
         let add = SecItemAdd(item as CFDictionary, nil)
         guard add == errSecSuccess else { throw Failure(status: add) }
     }
