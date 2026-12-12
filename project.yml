@@ -1,0 +1,76 @@
+name: Riffado
+options:
+  bundleIdPrefix: com.skfallin
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # Set your Apple Developer team here to run on a physical iPhone.
+    DEVELOPMENT_TEAM: ""
+targets:
+  Riffado:
+    type: application
+    platform: iOS
+    sources:
+      - Riffado
+    info:
+      path: Riffado/Info.plist
+      properties:
+        CFBundleDisplayName: Riffado
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes:
+          - audio
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: Riffado connects to your self-hosted server on your local network.
+        # Self-hosted servers on a NAS are often reached over plain http (LAN IPs,
+        # custom local domains), so ATS cannot be enforced for user-provided hosts.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skfallin.riffado
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: YES
+  RiffadoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - RiffadoTests
+    dependencies:
+      - target: Riffado
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skfallin.riffado.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Riffado:
+    build:
+      targets:
+        Riffado: all
+        RiffadoTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - RiffadoTests

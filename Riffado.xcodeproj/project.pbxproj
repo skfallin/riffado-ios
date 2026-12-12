@@ -1,0 +1,600 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E637C0E182BA108C6B754CC /* RecordingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD695CF37A1556CD92E9C43 /* RecordingsStore.swift */; };
+		11642BD3CB679B428EA88AE3 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397E8B8938AD6D78A96CBC29 /* SessionStore.swift */; };
+		124BB833DE11C5EF2B99D52A /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF71B02A37CD629012139B6 /* SignInView.swift */; };
+		182BD42E86982B52FA53FF4E /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347ADE22B4EE41C8081C6107 /* AudioPlayer.swift */; };
+		2F876FB1D62904FE1CC30B05 /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D323760715CE0B5093F60236 /* MarkdownView.swift */; };
+		34A468A07E9E54CFD27D047E /* RecordingRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03F98E033DD1AA4C90A6B080 /* RecordingRow.swift */; };
+		4DF8C0B7A0DB1A501B0524EE /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30ABC9C4E2827C84335D6E5C /* APIClient.swift */; };
+		61186460741B198149F9417D /* RiffadoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E4CE939F824B9CAEF0F7A7 /* RiffadoApp.swift */; };
+		67E812FF6EFC2CA55B781449 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7020248D3F1426887CF1BFD1 /* KeychainStore.swift */; };
+		6E391EDBC25C78A4208ACB1A /* DecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB94960BEA37040E3908163 /* DecodingTests.swift */; };
+		7130B693247855C2030AD6EB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9292E3707889C986D11A06CF /* Assets.xcassets */; };
+		77D463DFC509EA2358BCCB5A /* Pulse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37C2F2EE86362F965E12A8E /* Pulse.swift */; };
+		7B59439B11A9744B11FB187B /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0794EAF84ADAF59CE3857118 /* SummaryView.swift */; };
+		864ABB2CF8396593F57C96E5 /* RecordingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 796E6D052B3CACC3CB6D8821 /* RecordingsView.swift */; };
+		89289357808829F765C7987C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E51373E94EE9F0FB9EB5F5D /* RootView.swift */; };
+		A9D2BD752AB8BAC7CA842A64 /* RecordingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF64E8F544BCD4DDC631AA9A /* RecordingsStoreTests.swift */; };
+		AB90A354F8409E32554B6F04 /* ServerURLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58648524A92FCF04FCA49744 /* ServerURLTests.swift */; };
+		ABE9ADB746A755C0A4CBDF6E /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5022348434D5DC603AF7E53 /* Fixtures.swift */; };
+		B98B6C8527D55ABEF8DA78DA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1762A29439D0407DE27551 /* Models.swift */; };
+		C4255E7D4DEAC7168D9B9CF8 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD938F8DA5CC88EF34A07712 /* Formatters.swift */; };
+		D14E542F6855B97362524668 /* ServerURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48767E8A34EE37F6CDEE6223 /* ServerURL.swift */; };
+		D4244D8A6AC9F36C2F886A53 /* ListCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A085F18785B5132F5C0BD54 /* ListCache.swift */; };
+		DAC7910D1A78ADEC42356BDE /* MarkdownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F7C94D156CCCDC9D89A86B /* MarkdownTests.swift */; };
+		DED73BE903032436DFFE9FFA /* RecordingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C643BE6A12669005539C87C /* RecordingDetailView.swift */; };
+		F47167E7D19719E0BFF27D13 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5832D2787150E6CA84E14D46 /* SettingsView.swift */; };
+		F799D9960F685D63AB7BF7AB /* RecordingDetailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D0EDE18797BFDC9FFD6246B /* RecordingDetailStore.swift */; };
+		FA8031DF0989E6551BBAB2F6 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E140B7D70972CD9DC4A250 /* APIError.swift */; };
+		FB4622B4C17C774C1AE20551 /* PlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66086FA9D443AD3E2E6C6D18 /* PlayerBar.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F5F8AD208202CEDC65E2F809 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7C8B199C26E4E689111938B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD330FD5888494633C0011D8;
+			remoteInfo = Riffado;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		004DC17B7375C9CD079E8A8D /* Riffado.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Riffado.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		03F98E033DD1AA4C90A6B080 /* RecordingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingRow.swift; sourceTree = "<group>"; };
+		0794EAF84ADAF59CE3857118 /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
+		0E51373E94EE9F0FB9EB5F5D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		30ABC9C4E2827C84335D6E5C /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		347ADE22B4EE41C8081C6107 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		397E8B8938AD6D78A96CBC29 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		3AF71B02A37CD629012139B6 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		3DA9A7D31A451C8DD7E08ECF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		48767E8A34EE37F6CDEE6223 /* ServerURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerURL.swift; sourceTree = "<group>"; };
+		5832D2787150E6CA84E14D46 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		58648524A92FCF04FCA49744 /* ServerURLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerURLTests.swift; sourceTree = "<group>"; };
+		59E4CE939F824B9CAEF0F7A7 /* RiffadoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiffadoApp.swift; sourceTree = "<group>"; };
+		66086FA9D443AD3E2E6C6D18 /* PlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBar.swift; sourceTree = "<group>"; };
+		6C643BE6A12669005539C87C /* RecordingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailView.swift; sourceTree = "<group>"; };
+		7020248D3F1426887CF1BFD1 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		796E6D052B3CACC3CB6D8821 /* RecordingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsView.swift; sourceTree = "<group>"; };
+		9292E3707889C986D11A06CF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9A085F18785B5132F5C0BD54 /* ListCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListCache.swift; sourceTree = "<group>"; };
+		9A41C44CB0588EC7193BF7BB /* RiffadoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RiffadoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9D0EDE18797BFDC9FFD6246B /* RecordingDetailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailStore.swift; sourceTree = "<group>"; };
+		A5022348434D5DC603AF7E53 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		AA1762A29439D0407DE27551 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		ACD695CF37A1556CD92E9C43 /* RecordingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsStore.swift; sourceTree = "<group>"; };
+		AD938F8DA5CC88EF34A07712 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		AF64E8F544BCD4DDC631AA9A /* RecordingsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsStoreTests.swift; sourceTree = "<group>"; };
+		B5F7C94D156CCCDC9D89A86B /* MarkdownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTests.swift; sourceTree = "<group>"; };
+		C37C2F2EE86362F965E12A8E /* Pulse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pulse.swift; sourceTree = "<group>"; };
+		D323760715CE0B5093F60236 /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
+		E8E140B7D70972CD9DC4A250 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		EDB94960BEA37040E3908163 /* DecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecodingTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		272B9BE3B407B6BC0F5F18AD /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				30ABC9C4E2827C84335D6E5C /* APIClient.swift */,
+				E8E140B7D70972CD9DC4A250 /* APIError.swift */,
+				48767E8A34EE37F6CDEE6223 /* ServerURL.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		54F1CC7CEA20546227AFE933 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				5832D2787150E6CA84E14D46 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		57598B9A50CA3B189F8ABE4F /* RiffadoTests */ = {
+			isa = PBXGroup;
+			children = (
+				EDB94960BEA37040E3908163 /* DecodingTests.swift */,
+				B5F7C94D156CCCDC9D89A86B /* MarkdownTests.swift */,
+				AF64E8F544BCD4DDC631AA9A /* RecordingsStoreTests.swift */,
+				58648524A92FCF04FCA49744 /* ServerURLTests.swift */,
+			);
+			path = RiffadoTests;
+			sourceTree = "<group>";
+		};
+		5F5E2B18966A3D254C43FF80 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA1762A29439D0407DE27551 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6A11AB2CF59ED78099CC0E8D /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				7020248D3F1426887CF1BFD1 /* KeychainStore.swift */,
+				9A085F18785B5132F5C0BD54 /* ListCache.swift */,
+				397E8B8938AD6D78A96CBC29 /* SessionStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		71318B102EAD3552FCA75734 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				347ADE22B4EE41C8081C6107 /* AudioPlayer.swift */,
+				66086FA9D443AD3E2E6C6D18 /* PlayerBar.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		7CEFF5D4B578D2958C62C871 /* Recordings */ = {
+			isa = PBXGroup;
+			children = (
+				03F98E033DD1AA4C90A6B080 /* RecordingRow.swift */,
+				ACD695CF37A1556CD92E9C43 /* RecordingsStore.swift */,
+				796E6D052B3CACC3CB6D8821 /* RecordingsView.swift */,
+			);
+			path = Recordings;
+			sourceTree = "<group>";
+		};
+		84E7C3A8DCF5F8F7411FA703 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				59E4CE939F824B9CAEF0F7A7 /* RiffadoApp.swift */,
+				0E51373E94EE9F0FB9EB5F5D /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8BF19FAC5AA69727679CF250 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				3AF71B02A37CD629012139B6 /* SignInView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		9B59190B2F0750101E504C08 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				004DC17B7375C9CD079E8A8D /* Riffado.app */,
+				9A41C44CB0588EC7193BF7BB /* RiffadoTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A74E23EA49C561388027900B /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				A5022348434D5DC603AF7E53 /* Fixtures.swift */,
+				AD938F8DA5CC88EF34A07712 /* Formatters.swift */,
+				C37C2F2EE86362F965E12A8E /* Pulse.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		C4C4107DBC278DDCB55BACBA /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				D323760715CE0B5093F60236 /* MarkdownView.swift */,
+				9D0EDE18797BFDC9FFD6246B /* RecordingDetailStore.swift */,
+				6C643BE6A12669005539C87C /* RecordingDetailView.swift */,
+				0794EAF84ADAF59CE3857118 /* SummaryView.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		C9363C807010BCB002AA7B79 /* Riffado */ = {
+			isa = PBXGroup;
+			children = (
+				9292E3707889C986D11A06CF /* Assets.xcassets */,
+				3DA9A7D31A451C8DD7E08ECF /* Info.plist */,
+				84E7C3A8DCF5F8F7411FA703 /* App */,
+				8BF19FAC5AA69727679CF250 /* Auth */,
+				C4C4107DBC278DDCB55BACBA /* Detail */,
+				5F5E2B18966A3D254C43FF80 /* Models */,
+				272B9BE3B407B6BC0F5F18AD /* Networking */,
+				71318B102EAD3552FCA75734 /* Player */,
+				7CEFF5D4B578D2958C62C871 /* Recordings */,
+				54F1CC7CEA20546227AFE933 /* Settings */,
+				6A11AB2CF59ED78099CC0E8D /* Storage */,
+				A74E23EA49C561388027900B /* Support */,
+			);
+			path = Riffado;
+			sourceTree = "<group>";
+		};
+		E7BE155143C57B61A5C08496 = {
+			isa = PBXGroup;
+			children = (
+				C9363C807010BCB002AA7B79 /* Riffado */,
+				57598B9A50CA3B189F8ABE4F /* RiffadoTests */,
+				9B59190B2F0750101E504C08 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2DFC6FA272232BAE5AE9A23A /* RiffadoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 998586440A935437112CC267 /* Build configuration list for PBXNativeTarget "RiffadoTests" */;
+			buildPhases = (
+				91A38F9988B05D6AE1411928 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EFEF987CC73E8688EA06496F /* PBXTargetDependency */,
+			);
+			name = RiffadoTests;
+			packageProductDependencies = (
+			);
+			productName = RiffadoTests;
+			productReference = 9A41C44CB0588EC7193BF7BB /* RiffadoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FD330FD5888494633C0011D8 /* Riffado */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB75970790EDD43E9B16631C /* Build configuration list for PBXNativeTarget "Riffado" */;
+			buildPhases = (
+				A3AEACCE0BB3FB082F08A045 /* Sources */,
+				478CC36CB528182B1A969B87 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Riffado;
+			packageProductDependencies = (
+			);
+			productName = Riffado;
+			productReference = 004DC17B7375C9CD079E8A8D /* Riffado.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7C8B199C26E4E689111938B9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2DFC6FA272232BAE5AE9A23A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					FD330FD5888494633C0011D8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8B866941F301C7F703E67106 /* Build configuration list for PBXProject "Riffado" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E7BE155143C57B61A5C08496;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9B59190B2F0750101E504C08 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD330FD5888494633C0011D8 /* Riffado */,
+				2DFC6FA272232BAE5AE9A23A /* RiffadoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		478CC36CB528182B1A969B87 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7130B693247855C2030AD6EB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		91A38F9988B05D6AE1411928 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E391EDBC25C78A4208ACB1A /* DecodingTests.swift in Sources */,
+				DAC7910D1A78ADEC42356BDE /* MarkdownTests.swift in Sources */,
+				A9D2BD752AB8BAC7CA842A64 /* RecordingsStoreTests.swift in Sources */,
+				AB90A354F8409E32554B6F04 /* ServerURLTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3AEACCE0BB3FB082F08A045 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4DF8C0B7A0DB1A501B0524EE /* APIClient.swift in Sources */,
+				FA8031DF0989E6551BBAB2F6 /* APIError.swift in Sources */,
+				182BD42E86982B52FA53FF4E /* AudioPlayer.swift in Sources */,
+				ABE9ADB746A755C0A4CBDF6E /* Fixtures.swift in Sources */,
+				C4255E7D4DEAC7168D9B9CF8 /* Formatters.swift in Sources */,
+				67E812FF6EFC2CA55B781449 /* KeychainStore.swift in Sources */,
+				D4244D8A6AC9F36C2F886A53 /* ListCache.swift in Sources */,
+				2F876FB1D62904FE1CC30B05 /* MarkdownView.swift in Sources */,
+				B98B6C8527D55ABEF8DA78DA /* Models.swift in Sources */,
+				FB4622B4C17C774C1AE20551 /* PlayerBar.swift in Sources */,
+				77D463DFC509EA2358BCCB5A /* Pulse.swift in Sources */,
+				F799D9960F685D63AB7BF7AB /* RecordingDetailStore.swift in Sources */,
+				DED73BE903032436DFFE9FFA /* RecordingDetailView.swift in Sources */,
+				34A468A07E9E54CFD27D047E /* RecordingRow.swift in Sources */,
+				0E637C0E182BA108C6B754CC /* RecordingsStore.swift in Sources */,
+				864ABB2CF8396593F57C96E5 /* RecordingsView.swift in Sources */,
+				61186460741B198149F9417D /* RiffadoApp.swift in Sources */,
+				89289357808829F765C7987C /* RootView.swift in Sources */,
+				D14E542F6855B97362524668 /* ServerURL.swift in Sources */,
+				11642BD3CB679B428EA88AE3 /* SessionStore.swift in Sources */,
+				F47167E7D19719E0BFF27D13 /* SettingsView.swift in Sources */,
+				124BB833DE11C5EF2B99D52A /* SignInView.swift in Sources */,
+				7B59439B11A9744B11FB187B /* SummaryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EFEF987CC73E8688EA06496F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD330FD5888494633C0011D8 /* Riffado */;
+			targetProxy = F5F8AD208202CEDC65E2F809 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		10D4926C429B6AE5BB7C4EEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Riffado/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skfallin.riffado;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4BB9A5C9E95093D027909B98 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		621B221229DFBF66FBC99DDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Riffado/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skfallin.riffado;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		79CC148D847EB9E4BA3195B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skfallin.riffado.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Riffado.app/Riffado";
+			};
+			name = Debug;
+		};
+		826CB44B08B4FC74AF239A67 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C62D89A824980196130B4BC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.skfallin.riffado.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Riffado.app/Riffado";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8B866941F301C7F703E67106 /* Build configuration list for PBXProject "Riffado" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BB9A5C9E95093D027909B98 /* Debug */,
+				826CB44B08B4FC74AF239A67 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		998586440A935437112CC267 /* Build configuration list for PBXNativeTarget "RiffadoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79CC148D847EB9E4BA3195B0 /* Debug */,
+				C62D89A824980196130B4BC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DB75970790EDD43E9B16631C /* Build configuration list for PBXNativeTarget "Riffado" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				621B221229DFBF66FBC99DDD /* Debug */,
+				10D4926C429B6AE5BB7C4EEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7C8B199C26E4E689111938B9 /* Project object */;
+}
